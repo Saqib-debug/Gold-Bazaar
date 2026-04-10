@@ -55,17 +55,17 @@ export default function ProductDetailsPage() {
       });
 
   return (
-    <div className="min-h-screen bg-[#f0ece4] py-8 px-6">
+    <div className="min-h-screen bg-[#f2efe8] py-4 px-6">
       <div className="max-w-6xl mx-auto flex gap-10 items-start">
         {/* LEFT COLUMN: Image + Info Strip + Details */}
-        <div className="flex-1 flex flex-col gap-12 min-w-0">
+        <div className="flex-1 flex flex-col gap-10 min-w-0">
           {/* Image Card */}
-          <div className="bg-white rounded-2xl border border-[#b8920a] shadow-[0_6px_12px_-4px_rgba(0,0,0,0.3)] overflow-hidden">
-            <div className="w-full h-[500px] bg-gray-100">
+          <div className="bg-white rounded-2xl border border-[#CFC6B8] overflow-hidden">
+            <div className="w-full h-[550px] bg-[#F6F3F0] ">
               <img
                 src={product.image || "/placeholder-gold.jpg"}
                 alt={product.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain pt-4 pb-6"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src =
                     "https://placehold.co/600x480/e5d5a0/b8920a?text=Gold";
@@ -75,23 +75,21 @@ export default function ProductDetailsPage() {
           </div>
 
           {/* Info Strip */}
-          <div className="bg-[#F6F3F0] rounded-2xl border border-[#b8920a] shadow-[0_4px_8px_-2px_rgba(0,0,0,0.5)] px-6 py-6 flex items-center justify-between min-h-[120px]">
-            <div className="flex flex-col gap-2">
-              <p className="text-2xl font-bold text-gray-900">
-                {priceFormatted}
-              </p>
-              <p className="text-lg text-gray-600 lowercase">{product.title}</p>
-              <div className="flex items-center gap-1 text-sm text-gray-500 mt-1">
-                <MapPin size={14} />
-                <span>{product.city}</span>
+          <div className="bg-[#F6F3F0] rounded-2xl border border-[#CFC6B8] shadow-[0_4px_8px_-2px_rgba(0,0,0,0.5)] px-6 pb-11 pt-8 flex items-center justify-between min-h-[130px]">
+            <div className="flex flex-col gap-6 ">
+              <p className="text-2xl font-bold text-black">{priceFormatted}</p>
+              <p className="text-lg text-black lowercase">{product.title}</p>
+              <div className="flex items-center gap-1 text-m mt-1">
+                <MapPin size={16} className="text-gray-500" />
+                <span className="text-black">{product.city}</span>
               </div>
             </div>
 
             <div className="flex flex-col items-end gap-1">
-              <p className="text-sm text-gray-400 font-medium uppercase tracking-wide">
+              <p className="text-[13px] text-gray-400 font-xs tracking-wide">
                 Gold Weight
               </p>
-              <p className="text-lg font-semibold text-gray-700">
+              <p className="text-[13px] font-semibold text-gray-700">
                 {weightNum} grams{" "}
                 <span className="text-yellow-600 font-medium">
                   ({tolaValue} tola)
@@ -102,7 +100,7 @@ export default function ProductDetailsPage() {
           </div>
 
           {/* Details Card */}
-          <div className="bg-[#F6F3F0] rounded-2xl border border-[#b8920a] shadow-[0_4px_8px_-2px_rgba(0,0,0,0.25)] px-6 py-6 min-h-[160px]">
+          <div className="bg-[#F6F3F0] rounded-xl border border-[#CFC6B8] shadow-[0_4px_8px_-2px_rgba(0,0,0,0.25)] px-6 py-6 min-h-[160px]">
             <h2 className="text-lg font-semibold text-gray-900 mb-4">
               Details
             </h2>
@@ -141,25 +139,26 @@ export default function ProductDetailsPage() {
         </div>
 
         {/* RIGHT COLUMN: Seller Info Card (larger + bottom shadow) */}
-        <div className="w-[360px] flex-shrink-0 bg-white rounded-2xl border border-gray-200 shadow-sm p-5 flex flex-col gap-4">
+        <div className="w-[360px] flex-shrink-0 bg-[#F2EFE8] rounded-2xl border border-[#CFC6B8] shadow-[0_4px_8px_-2px_rgba(0,0,0,0.25)] p-5 flex flex-col gap-4">
           {/* Location pill + heart */}
           <div className="flex items-center gap-3 justify-between">
             <span
-              className="inline-flex items-center gap-4 text-sm font-medium text-gray-700 px-4 py-1.5 rounded-full w-full"
+              className="inline-flex items-center gap-1 text-xs font-xs text-black px-2 py-1.5 rounded-full w-full"
               style={{
-                background: "linear-gradient(to right, #d4a855, #f5f0e8)",
+                background: "linear-gradient(135deg, #c78f0e, #FFFFFF)",
               }}
             >
-              <MapPin size={13} className="text-gray-600" />
+              <MapPin size={14} className="text-black" />
+
               {product.city}
             </span>
-            <button className="text-gray-300 hover:text-red-500 transition-colors">
+            <button className="text-black hover:text-red-500 transition-colors">
               <Heart size={20} />
             </button>
           </div>
 
           {/* Title */}
-          <h1 className="text-xl font-medium text-gray-900 leading-snug">
+          <h1 className="text-xl font-base text-gray-900 leading-snug">
             {product.title}
           </h1>
 
@@ -168,10 +167,10 @@ export default function ProductDetailsPage() {
 
           {/* Phone numbers */}
           {product.mobile && (
-            <div className="text-sm text-gray-700">Phone: {product.mobile}</div>
+            <div className="text-m text-gray-700">Phone: {product.mobile}</div>
           )}
           {product.secondaryMobile && (
-            <div className="text-sm text-gray-700">
+            <div className="text-m text-gray-700">
               Owner Number: {product.secondaryMobile}
             </div>
           )}

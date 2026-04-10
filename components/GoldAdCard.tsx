@@ -16,6 +16,7 @@ export interface GoldAdData {
   image?: string;
   mobile: string;
   secondaryMobile: string;
+  date: string;
 }
 
 interface GoldAdCardProps {

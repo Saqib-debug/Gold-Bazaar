@@ -26,7 +26,8 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="w-full h-[65px] bg-[#f2efe8] border-t border-b border-[#C2B99F] shadow-[3px_3px_15px_0_rgba(0,0,0,0.1)]">
+    <nav className="relative z-50 isolate w-full h-[65px] bg-[#f2efe8] border-t border-[#C2B99F] shadow-[0_12px_15px_rgba(0,0,0,0.05)]">
+      {" "}
       <div className="max-w-7xl mx-auto px-6 h-15 flex items-center justify-between">
         <ul className="flex items-center gap-6 pl-0 pr-6">
           {navLinks.map((link) => (
